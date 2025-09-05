@@ -1,6 +1,10 @@
 package com.example.tugaspam2;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -15,10 +19,29 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.helloText), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
+        });
+
+        EditText fName = findViewById(R.id.editTextText);
+        EditText lName = findViewById(R.id.editTextText2);
+
+        Button next = findViewById(R.id.nextButton);
+        next.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent toAct2 = new Intent(MainActivity.this, Activity2.class);
+
+                Bundle bunny = new Bundle();
+                bunny.putString("fName", fName.getText().toString());
+                bunny.putString("lName", lName.getText().toString());
+
+                toAct2.putExtras(bunny);
+
+                startActivity(toAct2);
+            }
         });
     }
 }
